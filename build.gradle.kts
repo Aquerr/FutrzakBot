@@ -34,6 +34,9 @@ repositories {
     maven {
         url = uri("https://maven.lavalink.dev/releases")
     }
+    maven {
+        url = uri("https://maven.lavalink.dev/snapshots")
+    }
 }
 
 val jsonVersion = findProperty("jsonVersion") as String

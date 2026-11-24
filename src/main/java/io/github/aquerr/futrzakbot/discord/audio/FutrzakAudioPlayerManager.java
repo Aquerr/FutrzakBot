@@ -45,6 +45,10 @@ public final class FutrzakAudioPlayerManager
         this.audioPlayerManager = new DefaultAudioPlayerManager();
         audioPlayerManager.registerSourceManager(SoundCloudAudioSourceManager.createDefault());
 
+        // Temp fix
+        tempFixConfigureYoutubeClients();
+        // Temp fix end
+
         YoutubeAudioSourceManager youtubeAudioSourceManager = new YoutubeAudioSourceManager(true, List.of(
                 new Music(), new Tv(), new AndroidVr(), new Web(), new WebEmbedded()
         ).toArray(new Client[0]));
@@ -61,6 +65,29 @@ public final class FutrzakAudioPlayerManager
         audioPlayerManager.registerSourceManager(youtubeAudioSourceManager);
         this.messageEmbedFactory = messageEmbedFactory;
         Executors.newSingleThreadScheduledExecutor().scheduleAtFixedRate(this::botKickTaskRun, 1, 5, TimeUnit.MINUTES);
+    }
+
+    private void tempFixConfigureYoutubeClients()
+    {
+        Tv.BASE_CONFIG = Tv.BASE_CONFIG.withUserAgent(
+                "Mozilla/5.0 (PlayStation; PlayStation 4/12.00) "
+                        + "AppleWebKit/605.1.15 (KHTML, like Gecko) "
+                        + "Version/16.0 Safari/605.1.15"
+        );
+
+        String androidVrVersion = "1.65.10";
+
+        AndroidVr.CLIENT_VERSION = androidVrVersion;
+
+        AndroidVr.BASE_CONFIG = AndroidVr.BASE_CONFIG
+                .withUserAgent(String.format(
+                        "com.google.android.apps.youtube.vr.oculus/%s "
+                                + "(Linux; U; Android %s; eureka-user "
+                                + "Build/SQ3A.220605.009.A1) gzip",
+                        androidVrVersion,
+                        AndroidVr.ANDROID_VERSION.getOsVersion()
+                ))
+                .withClientField("clientVersion", androidVrVersion);
     }
 
     public void queue(Guild guild, GuildMessageChannel channel, VoiceChannel voiceChannel, Member member, String trackIdentifier, boolean shouldStartPlaying)
