@@ -6,7 +6,9 @@ import com.sedmelluq.discord.lavaplayer.source.soundcloud.SoundCloudAudioSourceM
 import com.sedmelluq.discord.lavaplayer.track.AudioTrack;
 import com.sedmelluq.discord.lavaplayer.track.AudioTrackInfo;
 import dev.lavalink.youtube.YoutubeAudioSourceManager;
+import dev.lavalink.youtube.YoutubeSourceOptions;
 import dev.lavalink.youtube.clients.AndroidVr;
+import dev.lavalink.youtube.clients.Ios;
 import dev.lavalink.youtube.clients.Music;
 import dev.lavalink.youtube.clients.Tv;
 import dev.lavalink.youtube.clients.Web;
@@ -49,9 +51,25 @@ public final class FutrzakAudioPlayerManager
         tempFixConfigureYoutubeClients();
         // Temp fix end
 
-        YoutubeAudioSourceManager youtubeAudioSourceManager = new YoutubeAudioSourceManager(true, List.of(
-                new Music(), new Tv(), new AndroidVr(), new Web(), new WebEmbedded()
-        ).toArray(new Client[0]));
+        YoutubeSourceOptions youtubeOptions = new YoutubeSourceOptions()
+                .setAllowSearch(true)
+                .setRemoteCipher(
+                        "https://cipher.kikkia.dev/",
+                        null,
+                        "Futrzak"
+                );
+
+        YoutubeAudioSourceManager youtubeAudioSourceManager =
+                new YoutubeAudioSourceManager(
+                        youtubeOptions,
+                        new Music(),
+                        new Ios(),
+                        new Tv(),
+                        new AndroidVr(),
+                        new Web(),
+                        new WebEmbedded()
+                );
+
         String refreshToken = futrzakBot.getConfiguration().getYoutubeOauthRefreshToken();
         if (StringUtils.isBlank(refreshToken))
         {
