@@ -14,7 +14,6 @@ import dev.lavalink.youtube.clients.Tv;
 import dev.lavalink.youtube.clients.Web;
 import dev.lavalink.youtube.clients.WebEmbedded;
 import dev.lavalink.youtube.clients.skeleton.Client;
-import dev.lavalink.youtube.oauth.OauthClient;
 import io.github.aquerr.futrzakbot.FutrzakBot;
 import io.github.aquerr.futrzakbot.discord.audio.handler.FutrzakAudioLoadHandler;
 import io.github.aquerr.futrzakbot.discord.audio.handler.FutrzakQueueAndDontPlayLoadHandler;
@@ -74,11 +73,11 @@ public final class FutrzakAudioPlayerManager
         String refreshToken = futrzakBot.getConfiguration().getYoutubeOauthRefreshToken();
         if (StringUtils.isBlank(refreshToken))
         {
-            youtubeAudioSourceManager.getOauth2Handler().initialize(OauthClient.TV);
+            youtubeAudioSourceManager.useOauth2(null, false);
         }
         else
         {
-            youtubeAudioSourceManager.useOauth2(OauthClient.TV, refreshToken);
+            youtubeAudioSourceManager.useOauth2(refreshToken, true);
         }
 
         audioPlayerManager.registerSourceManager(youtubeAudioSourceManager);
